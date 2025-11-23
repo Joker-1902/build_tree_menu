@@ -1,0 +1,21 @@
+<ul>
+  {% for node in menu_tree %}
+    <li>
+      {% if node.item.named_url %}
+        <a href="{% url node.item.named_url %}"
+           {% if node.is_active %}class="active"{% endif %}>
+          {{ node.item.title }}
+        </a>
+      {% else %}
+        <a href="{{ node.item.url }}"
+           {% if node.is_active %}class="active"{% endif %}>
+          {{ node.item.title }}
+        </a>
+      {% endif %}
+
+      {% if node.children and node.is_opened %}
+        {% include 'main/menu.html' with menu_tree=node.children %}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
